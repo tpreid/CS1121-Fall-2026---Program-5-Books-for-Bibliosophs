@@ -46,13 +46,17 @@ public class Book {
         this.keywords = keywords;
     }
 
-    public String toString(){
+    public String toString() {
+        if (keywords.length == 0) {
+            return String.format("ID: %d, Title: %s, Author: %s", id, title, author);
+
+        }
         String keyString = keywords[0];
         for (int i = 1; i < keywords.length; i++) {
-            keyString += ',';
+            keyString += ", ";
             keyString += keywords[i];
         }
-        
+
         return String.format("ID: %d, Title: %s, Author: %s\n   Keywords: %s", id, title, author, keyString);
     }
 }

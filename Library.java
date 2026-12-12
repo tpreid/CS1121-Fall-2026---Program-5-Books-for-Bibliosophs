@@ -1,3 +1,8 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+
 /**
  * The Library class. Handles storage and retrieval of books.
  *
@@ -6,14 +11,8 @@
  * 
  * @date 12/11/2026
  */
-
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-
 public class Library {
-    ArrayList<Book> listOfBooks;
+    private ArrayList<Book> listOfBooks;
 
     public Library() {
         listOfBooks = new ArrayList<Book>();
@@ -36,7 +35,6 @@ public class Library {
 
                 listOfBooks.add(new Book(contentLines[i + 1].trim(), contentLines[i + 2].trim(),
                         Integer.valueOf(contentLines[i].trim()), contentLines[i + 3].trim().split(",")));
-                System.out.println(i);
             }
 
         } catch (IOException e) {
@@ -63,7 +61,7 @@ public class Library {
                 return book;
             }
         }
-        return new Book();
+        return null;
     }
 
     // returns a list of every keyword used in the library. It should not contain
@@ -107,9 +105,7 @@ public class Library {
     // sensitive.
     public ArrayList<Book> getAllBooksWithKeyword(String keyword) {
         keyword = keyword.trim().toUpperCase();
-
         ArrayList<Book> books = new ArrayList<>();
-
         for (Book book : listOfBooks) {
             for (String bookKeyword : book.getKeywords()) {
                 if (bookKeyword.toUpperCase().equals(keyword)) {
@@ -118,7 +114,6 @@ public class Library {
                 }
             }
         }
-
         return books;
     }
 
@@ -127,16 +122,12 @@ public class Library {
     // sensitive.
     public ArrayList<Book> getAllBooksWithTitleLike(String title) {
         title = title.trim().toUpperCase();
-
         ArrayList<Book> books = new ArrayList<>();
-
         for (Book book : listOfBooks) {
             if (book.getTitle().toUpperCase().contains(title)) {
                 books.add(book);
             }
         }
-
         return books;
     }
-
 }
